@@ -1,24 +1,83 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+import Login from "./components/Login";
+import Register from "./components/Register";
+import Dashboard from "./components/Dashboard";
+import Customers from "./components/Customers";
+import AddCustomer from "./components/AddCustomer";
+import EditCustomer from "./components/EditCustomer";
+
+import "./App.css";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          {/* Login Page */}
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute requireAuth={false}>
+                <Login />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Register Page */}
+          <Route
+            path="/register"
+            element={
+              <ProtectedRoute requireAuth={false}>
+                <Register />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Dashboard */}
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute requireAuth={true}>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Customer List */}
+          <Route
+            path="/customers"
+            element={
+              <ProtectedRoute requireAuth={true}>
+                <Customers />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Add Customer */}
+          <Route
+            path="/add-customer"
+            element={
+              <ProtectedRoute requireAuth={true}>
+                <AddCustomer />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Edit Customer */}
+          <Route
+            path="/edit-customer/:id"
+            element={
+              <ProtectedRoute requireAuth={true}>
+                <EditCustomer />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 
